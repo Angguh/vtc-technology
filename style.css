@@ -1,0 +1,402 @@
+:root {
+  --bg-dark: #070d19;
+  --card-bg: #0f172a;
+  --input-bg: #1e293b;
+  --primary-cyan: #00d2ff;
+  --primary-blue: #0072ff;
+  --text-white: #ffffff;
+  --text-muted: #94a3b8;
+  --border-glow: #334155;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-dark);
+  margin: 0;
+  padding: 20px;
+  color: var(--text-white);
+}
+
+.container {
+  max-width: 920px;
+  margin: auto;
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 210, 255, 0.08);
+  border: 1px solid var(--border-glow);
+}
+
+.mode-box {
+  background-color: var(--bg-dark);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--primary-cyan);
+}
+
+.mode-box label {
+  color: var(--primary-cyan);
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.mode-select {
+  padding: 10px;
+  font-size: 0.95em;
+  font-weight: bold;
+  border-radius: 6px;
+  border: none;
+  background-color: var(--input-bg);
+  color: var(--text-white);
+  cursor: pointer;
+  outline: none;
+  max-width: 60%;
+}
+
+.no-print-area {
+  margin-bottom: 30px;
+  background-color: rgba(30, 41, 59, 0.5);
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-cyan);
+}
+
+.form-section {
+  margin-bottom: 18px;
+}
+
+.form-section h4 {
+  margin: 10px 0 8px 0;
+  color: var(--primary-cyan);
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 1px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+label {
+  font-size: 0.85em;
+  font-weight: bold;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-glow);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text-white);
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.btn-add {
+  background-color: var(--input-bg);
+  color: var(--primary-cyan);
+  border: 1px solid var(--primary-cyan);
+  width: 100%;
+}
+
+.btn-add:hover {
+  background-color: var(--primary-cyan);
+  color: #000;
+}
+
+.btn-print {
+  background: linear-gradient(
+    135deg,
+    var(--primary-cyan) 0%,
+    var(--primary-blue) 100%
+  );
+  color: #000;
+  width: 100%;
+  font-size: 1em;
+  font-weight: 800;
+  padding: 14px;
+  margin-top: 20px;
+}
+
+.btn-del {
+  background-color: #ef4444;
+  color: white;
+  padding: 4px 8px;
+  font-size: 0.8em;
+}
+
+.stamp-toggle-box {
+  background: var(--input-bg);
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.signature-pad {
+  border: 1px dashed var(--primary-cyan);
+  border-radius: 6px;
+  width: 100%;
+  max-width: 300px;
+  height: 120px;
+  background: var(--bg-dark);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* PRINTABLE AREA */
+.printable-area {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  line-height: 1.5;
+  font-size: 13px;
+  padding: 25px;
+  border-radius: 4px;
+}
+
+.header-table {
+  width: 100%;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.logo-placeholder img {
+  max-height: 70px;
+  width: auto;
+}
+
+.company-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0;
+}
+
+.company-sub {
+  font-size: 11px;
+  font-weight: bold;
+  color: #0284c7;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.company-contact {
+  font-size: 11px;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.doc-title-container {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.doc-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.doc-subtitle {
+  font-size: 11px;
+  color: #64748b;
+  margin: 0;
+}
+
+.info-table {
+  width: 100%;
+  margin-bottom: 15px;
+  border-collapse: collapse;
+}
+
+.info-table td {
+  padding: 3px 6px;
+  vertical-align: top;
+}
+
+.info-label {
+  width: 18%;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.info-value {
+  width: 32%;
+  border-bottom: 1px dotted #cbd5e1;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: bold;
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 5px 10px;
+  margin-top: 15px;
+  margin-bottom: 8px;
+  border-left: 4px solid #0284c7;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #cbd5e1;
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.data-table th {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-weight: bold;
+}
+
+.total-row td {
+  font-weight: bold;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.notes-box {
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  min-height: 45px;
+  background-color: #fff;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+/* FORMAT PASAL */
+.clause-title {
+  font-weight: bold;
+  font-size: 12px;
+  color: #0f172a;
+  border-bottom: 1.5px solid #0f172a;
+  padding-bottom: 3px;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.clause-body {
+  font-size: 12px;
+  color: #334155;
+  text-align: justify;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.cert-body {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #1e293b;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.cert-info-table {
+  width: 100%;
+  margin: 10px 0;
+}
+
+.cert-project-box {
+  background: #f8fafc;
+  border-left: 4px solid #0284c7;
+  margin: 15px 0;
+  padding: 10px 15px;
+  font-weight: bold;
+  font-style: italic;
+  color: #0f172a;
+}
+
+.signature-table {
+  width: 100%;
+  margin-top: 25px;
+  text-align: center;
+  border-collapse: collapse;
+}
+
+.signature-table td {
+  width: 50%;
+  padding: 5px 10px;
+  vertical-align: top;
+  position: relative;
+}
+
+.sign-space {
+  height: 70px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.rendered-sig-vtc,
+.rendered-sig-client {
+  position: absolute;
+  top: -50%;
+  left: 35%;
+  max-height: 120px;
+  max-width: 200px;
+  object-fit: contain;
+  z-index: 10 !important;
+}
+
+.stamp-overlay {
+  position: absolute;
+  top: 37.5%;
+  left: 37.5%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  width: 220px !important;
+  display: none;
+  z-index: 1 !important;
+}
+
+.sign-name {
+  font-weight: bold;
+  text-decoration: underline;
+  color: #0f172a;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}

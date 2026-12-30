@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Operasional & Dokumen - VTC Technology</title>
+    <meta name="theme-color" content="#070d19" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/Icon.png" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- CONTROL MODE BOX -->
+      <div class="mode-box">
+        <label for="appMode">⚙️ VTC TECH OPERATIONAL SYSTEM</label>
+        <select class="mode-select" id="appMode" onchange="toggleMode()">
+          <optgroup label="A. SIKLUS PROYEK KLIEN (B2B)">
+            <option value="quo">1. Surat Penawaran (Quotation)</option>
+            <option value="inv">2. Nota & Invoice Tagihan</option>
+            <option value="spk">3. Surat Perintah Kerja (SPK)</option>
+            <option value="bast">4. Berita Acara Serah Terima (BAST)</option>
+            <option value="srv">5. Log Maintenance Robotik & IT</option>
+            <option value="nda">6. Non-Disclosure Agreement (NDA)</option>
+          </optgroup>
+          <optgroup label="B. LEGALITAS INTERNAL & KEMITRAAN">
+            <option value="founder">7. Founder's Agreement (Internal)</option>
+            <option value="mou">8. MoU Kemitraan Tim Robotik Unisma</option>
+          </optgroup>
+          <optgroup label="C. ADMINISTRASI MAGANG">
+            <option value="magang_eval">9. Surat Penilaian Magang</option>
+            <option value="magang_cert">
+              10. Surat Keterangan Selesai Magang
+            </option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- FORM INPUT AREA -->
+      <div class="no-print-area">
+        <h2 id="formTitle">Panel Penawaran Harga (Quotation)</h2>
+
+        <!-- FORM SECTION 1: HEADER & ENTITAS -->
+        <div class="form-section">
+          <h4>1. Informasi Dokumen & Para Pihak</h4>
+          <div class="grid-3">
+            <div>
+              <label for="inNoDoc">No. Dokumen</label>
+              <input
+                type="text"
+                id="inNoDoc"
+                placeholder="Otomatis terisi..."
+                oninput="updateDoc()"
+              />
+            </div>
+            <div>
+              <label for="inDate">Tanggal Dokumen</label>
+              <input type="date" id="inDate" onchange="updateDoc()" />
+            </div>
+            <div>
+              <label id="lblInputClient" for="inClient"
+                >Perusahaan Klien / Pihak Kedua</label
+              >
+              <input
+                type="text"
+                id="inClient"
+                placeholder="Nama PT / Instansi / Mahasiswa"
+                oninput="updateDoc()"
+              />
+            </div>
+            <div>
+              <label id="lblInputPIC" for="inPIC"
+                >PIC / NIM / Jabatan Pihak Kedua</label
+              >
+              <input
+                type="text"
+                id="inPIC"
+                placeholder="Nama PIC / NIM / Jabatan"
+                oninput="updateDoc()"
+              />
+            </div>
+            <div>
+              <label id="lblInputTech" for="inTech"
+                >Penanggung Jawab VTC Tech</label
+              >
+              <input
+                type="text"
+                id="inTech"
+                value="Lead Engineer"
+                placeholder="Nama / Jabatan VTC"
+                oninput="updateDoc()"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM SECTION 2: DYNAMIC PARAMETER -->
+        <div class="form-section">
+          <h4>2. Parameter Dokumen Dynamic</h4>
+          <div class="grid-3">
+            <div>
+              <label id="lblField1" for="inField1"
+                >Lokasi / Scope Project</label
+              >
+              <input
+                type="text"
+                id="inField1"
+                placeholder="Contoh: Malang / On-Site"
+                oninput="updateDoc()"
+              />
+            </div>
+            <div>
+              <label id="lblField2" for="inField2"
+                >Kategori / Parameter Utama</label
+              >
+              <input
+                type="text"
+                id="inField2"
+                placeholder="Robotics / IoT / Web App"
+                oninput="updateDoc()"
+              />
+            </div>
+            <div>
+              <label id="lblField3" for="inField3"
+                >Estimasi / Durasi / Status</label
+              >
+              <input
+                type="text"
+                id="inField3"
+                placeholder="Contoh: 14 Hari Kerja"
+                oninput="updateDoc()"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM SECTION 3A: PENGELOLA PASAL DINAMIS (SPK, BAST, NDA, FOUNDER, MOU) -->
+        <div class="form-section mode-group-pasal hidden" id="groupPasalInput">
+          <h4>3. Kelola Ketentuan Pasal / Klausul Dokumen</h4>
+          <div
+            class="grid-2"
+            style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px"
+          >
+            <div>
+              <label for="pasalTitleInput">Judul Pasal</label>
+              <input
+                type="text"
+                id="pasalTitleInput"
+                placeholder="Contoh: PASAL 1: RUANG LINGKUP"
+              />
+            </div>
+            <div>
+              <label for="pasalContentInput">Isi Detail Pasal</label>
+              <textarea
+                id="pasalContentInput"
+                rows="5"
+                placeholder="Tuliskan ketetapan atau pasal pekerjaan..."
+              ></textarea>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn-add"
+            onclick="addPasal()"
+            style="margin-top: 10px"
+          >
+            + Tambah Pasal Baru
+          </button>
+
+          <div
+            id="pasalManagerList"
+            class="pasal-manager-list"
+            style="margin-top: 15px"
+          >
+            <!-- Daftar pasal yang sudah ditambahkan muncul di sini -->
+          </div>
+        </div>
+
+        <!-- FORM SECTION 3B: CATATAN UMUM (QUO, INV, LOG, MAGANG) -->
+        <div class="form-section mode-group-notes" id="groupNotesInput">
+          <label id="lblNotesTitle" for="inNotes"
+            >Catatan Keterangan / Deskripsi Khusus</label
+          >
+          <textarea
+            id="inNotes"
+            rows="6"
+            placeholder="Tuliskan detail catatan khusus atau keterangan..."
+            oninput="updateDoc()"
+          ></textarea>
+        </div>
+
+        <!-- FORM SECTION 4A: TABEL ITEM (QUO, INV, SRV) -->
+        <div class="form-section mode-group-table" id="groupTableInput">
+          <h4>4. Rincian Layanan, Hardware & Jasa (Quotation/Invoice/Log)</h4>
+          <div class="grid-4">
+            <div>
+              <label for="partDesc">Deskripsi Item / Modul</label>
+              <input
+                type="text"
+                id="partDesc"
+                placeholder="Nama modul / part / jasa"
+              />
+            </div>
+            <div>
+              <label for="partQty">Qty</label>
+              <input type="number" id="partQty" value="1" min="1" />
+            </div>
+            <div>
+              <label for="partPrice">Harga Satuan (Rp)</label>
+              <input type="number" id="partPrice" placeholder="500000" />
+            </div>
+            <div>
+              <button type="button" class="btn-add" onclick="addPart()">
+                + Tambah Item
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM SECTION 4B: NILAI MAGANG (EVALUASI MAGANG) -->
+        <div class="form-section mode-group-eval hidden" id="groupEvalInput">
+          <h4>4. Score Evaluasi Kinerja Mahasiswa Magang (Skala 1 - 100)</h4>
+          <div class="grid-3">
+            <div>
+              <label for="scoreAttitude">1. Attitude & Disiplin</label>
+              <input
+                type="number"
+                id="scoreAttitude"
+                value="85"
+                max="100"
+                oninput="updateDoc()"
+              />
+            </div>
+            <div>
+              <label for="scoreTechnical">2. Technical Skill Robotik/IT</label>
+              <input
+                type="number"
+                id="scoreTechnical"
+                value="88"
+                max="100"
+                oninput="updateDoc()"
+              />
+            </div>
+            <div>
+              <label for="scoreProblem">3. Problem Solving</label>
+              <input
+                type="number"
+                id="scoreProblem"
+                value="82"
+                max="100"
+                oninput="updateDoc()"
+              />
+            </div>
+            <div>
+              <label for="scoreTeamwork">4. Teamwork & Komunikasi</label>
+              <input
+                type="number"
+                id="scoreTeamwork"
+                value="90"
+                max="100"
+                oninput="updateDoc()"
+              />
+            </div>
+            <div>
+              <label for="scoreResponsibility">5. Tanggung Jawab Proyek</label>
+              <input
+                type="number"
+                id="scoreResponsibility"
+                value="87"
+                max="100"
+                oninput="updateDoc()"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM SECTION 5: OTENTIKASI STAMP & TTD -->
+        <div class="form-section">
+          <h4>Otentikasi & Legalitas Dokumen</h4>
+          <div class="stamp-toggle-box">
+            <label style="cursor: pointer">
+              <input
+                type="checkbox"
+                id="chkSigVTC"
+                onchange="toggleSigVTC()"
+                checked
+              />
+              <span><strong>✔ Tanda Tangan VTC Tech</strong></span>
+            </label>
+            <label style="cursor: pointer">
+              <input type="checkbox" id="chkStamp" onchange="toggleStamp()" />
+              <span><strong>✔ Stempel Digital VTC Tech</strong></span>
+            </label>
+            <div class="signature-pad-container" id="clientSigInputBox">
+              <label for="clientSigPad"
+                >Tanda Tangan Digital Pihak Kedua / Partner / Mahasiswa
+                (Opsional):</label
+              >
+              <canvas
+                id="clientSigPad"
+                class="signature-pad"
+                width="300"
+                height="120"
+              ></canvas>
+              <br />
+              <button type="button" class="btn-del" onclick="clearClientSig()">
+                Hapus TTD Pihak Kedua
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-print" onclick="downloadPDF()">
+          🖨️ CETAK DOKUMEN PDF
+        </button>
+      </div>
+
+      <!-- PRINTABLE AREA / A4 DISPLAY -->
+      <div class="printable-area">
+        <!-- HEADER USAHA -->
+        <table class="header-table">
+          <tr>
+            <td class="logo-placeholder" style="width: 20%">
+              <img
+                src="assets/Logo.png"
+                alt="Logo VTC"
+                onerror="this.style.display='none';"
+              />
+            </td>
+            <td style="width: 80%; text-align: right">
+              <p class="company-sub">IT & ROBOTICS SYSTEM INTEGRATOR</p>
+              <h1 class="company-title">VTC TECHNOLOGY</h1>
+              <p class="company-contact">
+                Singosari, Malang - Jawa Timur | Telp/WA: +62 857-0470-3904<br />
+                Email: official@vtcautodesign.com
+              </p>
+            </td>
+          </tr>
+        </table>
+
+        <!-- JUDUL DOKUMEN -->
+        <div class="doc-title-container">
+          <h2 class="doc-title" id="outTitle">
+            Surat Penawaran Harga (Quotation)
+          </h2>
+          <p class="doc-subtitle" id="outSubtitle">
+            Pengembangan Sistem Automation & IT Integrator
+          </p>
+        </div>
+
+        <!-- ATRIBUT DOKUMEN -->
+        <table class="info-table">
+          <tr>
+            <td class="info-label">No. Dokumen</td>
+            <td class="info-value">: <span id="lblNoDoc">-</span></td>
+            <td class="info-label" id="lblOutField1">Lokasi Project</td>
+            <td class="info-value">: <span id="outValField1">-</span></td>
+          </tr>
+          <tr>
+            <td class="info-label">Tanggal</td>
+            <td class="info-value">: <span id="lblDate">-</span></td>
+            <td class="info-label" id="lblOutField2">Kategori Sistem</td>
+            <td class="info-value">: <span id="outValField2">-</span></td>
+          </tr>
+          <tr>
+            <td class="info-label" id="lblOutClient">Perusahaan Klien</td>
+            <td class="info-value">: <span id="lblClient">-</span></td>
+            <td class="info-label" id="lblOutField3">Estimasi / Durasi</td>
+            <td class="info-value">: <span id="outValField3">-</span></td>
+          </tr>
+        </table>
+
+        <!-- CONTAINER 1: TABEL HARGA (QUO, INV, SRV) -->
+        <div id="outContainerTable" class="doc-container">
+          <div class="section-title" id="titleNotes">
+            A. SYARAT, KETENTUAN & CATATAN
+          </div>
+          <div class="notes-box" id="lblNotes">Tidak ada catatan khusus.</div>
+
+          <div class="section-title" id="titleParts">
+            B. RINCIAN BIAYA HARDWARE, SOFTWARE & JASA
+          </div>
+          <table class="data-table" id="partsTable">
+            <thead>
+              <tr>
+                <th style="width: 5%">No</th>
+                <th style="width: 45%">Deskripsi Pekerjaan / Layanan</th>
+                <th style="width: 10%; text-align: center">Qty</th>
+                <th style="width: 20%; text-align: right">Harga Satuan</th>
+                <th style="width: 20%; text-align: right">Subtotal</th>
+                <th style="width: 0%" class="btn-del-cell"></th>
+              </tr>
+            </thead>
+            <tbody id="partsTbody"></tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td colspan="4" style="text-align: right">TOTAL :</td>
+                <td class="total-val" style="text-align: right">
+                  Rp <span id="lblGrandTotal">0</span>
+                </td>
+                <td class="btn-del-cell"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- CONTAINER 2: DYNAMIC PASAL CONTAINER (SPK, BAST, NDA, FOUNDER, MOU) -->
+        <div id="outContainerClause" class="doc-container hidden">
+          <div class="clause-box" id="dynamicPasalRenderBox">
+            <!-- Render Pasal Dinamis -->
+          </div>
+        </div>
+
+        <!-- CONTAINER 3: SURAT PENILAIAN MAGANG -->
+        <div id="outContainerInternEval" class="doc-container hidden">
+          <div class="section-title">
+            TABEL EVALUASI SKOR PERFORMANCE MAGANG
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 10%; text-align: center">No</th>
+                <th style="width: 60%">Aspek Assessment / Kompetensi Teknis</th>
+                <th style="width: 30%; text-align: center">
+                  Nilai Performance (1-100)
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center">1</td>
+                <td>Sikap, Etika Kerja & Kedisiplinan</td>
+                <td class="center" id="outScore1">85</td>
+              </tr>
+              <tr>
+                <td class="center">2</td>
+                <td>Penguasaan Technical Skill (Robotik/IT)</td>
+                <td class="center" id="outScore2">88</td>
+              </tr>
+              <tr>
+                <td class="center">3</td>
+                <td>Kemampuan Analisa & Problem Solving</td>
+                <td class="center" id="outScore3">82</td>
+              </tr>
+              <tr>
+                <td class="center">4</td>
+                <td>Kerjasama Tim & Komunikasi Internal</td>
+                <td class="center" id="outScore4">90</td>
+              </tr>
+              <tr>
+                <td class="center">5</td>
+                <td>Penyelesaian Target & Tanggung Jawab Proyek</td>
+                <td class="center" id="outScore5">87</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td colspan="2" style="text-align: right">
+                  RATA-RATA NILAI AKHIR :
+                </td>
+                <td class="center" style="font-size: 14px; color: #0284c7">
+                  <span id="outScoreAvg">86.4</span> (<span id="outScoreGrade"
+                    >A</span
+                  >)
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+          <div class="section-title">CATATAN & EVALUASI MENTOR VTC TECH</div>
+          <div class="notes-box" id="outEvalNotes">
+            Mahasiswa menunjukkan performa yang sangat baik selama periode
+            magang.
+          </div>
+        </div>
+
+        <!-- CONTAINER 4: SURAT KETERANGAN SELESAI MAGANG -->
+        <div id="outContainerInternCert" class="doc-container hidden">
+          <div class="cert-body">
+            <p>Menerangkan dengan sesungguhnya bahwa:</p>
+            <table class="cert-info-table">
+              <tr>
+                <td style="width: 30%"><strong>Nama Mahasiswa</strong></td>
+                <td>: <span id="outCertName">-</span></td>
+              </tr>
+              <tr>
+                <td><strong>NIM / ID Mahasiswa</strong></td>
+                <td>: <span id="outCertNIM">-</span></td>
+              </tr>
+              <tr>
+                <td><strong>Instansi / Universitas</strong></td>
+                <td>: <span id="outCertUniv">-</span></td>
+              </tr>
+            </table>
+            <p>
+              Telah secara resmi menyelesaikan
+              <strong>Program Magang / Internship</strong> di VTC Technology
+              dari periode yang ditentukan, dengan kontribusi utama pada
+              pengembangan:
+            </p>
+            <blockquote class="cert-project-box" id="outCertProject">
+              "Pengembangan Sistem Automation, Embedded Systems & Robotik VTC
+              Tech"
+            </blockquote>
+            <p>
+              Selama masa magang, yang bersangkutan telah menunjukkan dedikasi,
+              integritas, serta kompetensi teknis yang sangat baik. Surat
+              keterangan ini diterbitkan sebagai bukti sah kelulusan magang.
+            </p>
+          </div>
+        </div>
+
+        <!-- TABLE TANDA TANGAN -->
+        <table class="signature-table">
+          <tr>
+            <!-- TTD KIRI (VTC TECH) -->
+            <td id="techSigCol">
+              <p>
+                Hormat Kami,<br /><strong id="lblSignTechCompany"
+                  >VTC TECHNOLOGY</strong
+                >
+              </p>
+              <div class="sign-space">
+                <img
+                  src="assets/TTD.png"
+                  id="outSigVTCImage"
+                  class="rendered-sig-vtc"
+                  alt="[ TTD VTC ]"
+                  onerror="this.style.display='none';"
+                />
+                <img
+                  src="assets/Stempel.png"
+                  id="outStampImage"
+                  class="stamp-overlay"
+                  alt="[ STEMPEL VTC ]"
+                  onerror="this.style.display='none';"
+                />
+              </div>
+              <span class="sign-name" id="lblSignTech">Lead Engineer</span>
+              <p class="company-contact" id="lblSignTechSub">VTC Tech Team</p>
+            </td>
+
+            <!-- TTD KANAN (PIHAK KEDUA / MAHASISWA / KLIEN) -->
+            <td id="clientSigCol">
+              <p>
+                <span id="lblTextSignRight">Disetujui Oleh,</span><br />
+                <strong id="lblSignClientCompany">PT Klien</strong>
+              </p>
+              <div class="sign-space">
+                <img
+                  id="renderedClientSig"
+                  class="rendered-sig-client"
+                  alt=""
+                />
+              </div>
+              <!-- NAMA UTAMA DI ATAS -->
+              <span class="sign-name" id="lblSignPIC">Nama PIC</span>
+              <!-- KETERANGAN / NIM DI BAWAH NAMA -->
+              <p
+                class="company-contact"
+                id="lblRoleRight"
+                style="margin: 2px 0 0 0; font-weight: 600"
+              >
+                Penanggung Jawab Klien
+              </p>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
